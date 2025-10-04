@@ -1,0 +1,50 @@
+
+let tasks = [];
+
+
+function addTask(){
+
+  let input = document.getElementById("task-input");
+
+  let text = input.value.trim();
+
+  if(text ===""){
+    alert("Write Something!");
+    return;
+  }
+
+  tasks.push(text);
+  input.value = "";
+  showTasks();
+
+  console.log(tasks);
+  
+}
+
+
+function editTask(i){
+  let update = prompt("Edit task", tasks[i]);
+
+  if(update !== null && update.trim() !== ""){
+    tasks[i] = update.trim();
+    showTasks();
+  }
+}
+
+function deleteTask(i){
+  tasks.splice(i,1);
+  showTasks();
+}
+
+
+function showTasks(){
+
+  let list = document.getElementById("task-list");
+  list.innerHTML = "";
+
+  for(let i = 0; i < tasks.length; i++){
+    list.innerHTML += "<li>" + tasks[i]+ " <button onclick='editTask("+i+")'>Edit</button>" + "<button onclick='deleteTask("+i+")'>Delete</button></li>";
+  }
+
+  
+}
